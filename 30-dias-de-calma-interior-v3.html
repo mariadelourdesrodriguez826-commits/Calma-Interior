@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 Días de Calma Interior</title>
+  <style>
+    :root {
+      --bg-canvas: #f5f2ff;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --text-main: #1e1635;
+      --text-muted: #5f5675;
+      --border-soft: rgba(109, 40, 217, 0.14);
+      --grad-primary: linear-gradient(135deg, #6d28d9 0%, #db2777 55%, #f97316 100%);
+      --grad-teal: linear-gradient(135deg, #0d9488 0%, #10b981 100%);
+      --grad-gold: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+      --violet: #6d28d9;
+      --magenta: #db2777;
+      --coral: #f97316;
+      --teal: #0d9488;
+      --shadow-card: 0 18px 45px -16px rgba(76, 29, 149, 0.18);
+      --shadow-btn: 0 10px 24px -8px rgba(219, 39, 119, 0.45);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 100px;
+      position: relative;
+    }
+
+    /* Ambient vibrant background blobs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: #c084fc;
+      top: -120px;
+      left: -100px;
+    }
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #fb7185;
+      top: 18%;
+      right: -120px;
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 360px;
+      height: 360px;
+      background: #2dd4bf;
+      bottom: -80px;
+      left: 15%;
+      animation-delay: -10s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 24px) scale(1.08); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: var(--grad-primary);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px 24px 24px;
+      box-shadow: 0 20px 45px -15px rgba(109, 40, 217, 0.45);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      top: -70px;
+      right: -60px;
+      pointer-events: none;
+    }
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+      backdrop-filter: blur(8px);
+    }
+    .hero h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .progress-wrap {
+      margin-top: 16px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.95;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fde047, #ffffff);
+      border-radius: var(--radius-pill);
+      transition: width 0.5s ease;
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.32rem;
+      color: #2e1065;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.14), rgba(219, 39, 119, 0.14));
+      flex-shrink: 0;
+    }
+
+    /* Mood Check-in */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .mood-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .mood-btn .emoji {
+      font-size: 1.45rem;
+      transition: transform 0.2s ease;
+    }
+    .mood-btn:hover {
+      border-color: var(--magenta);
+      transform: translateY(-2px);
+    }
+    .mood-btn.active {
+      background: var(--grad-primary);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--shadow-btn);
+    }
+    .mood-btn.active .emoji {
+      transform: scale(1.18);
+    }
+
+    /* Reading Content */
+    .lesson-text p {
+      color: #362d4d;
+      margin-bottom: 13px;
+      font-size: 0.99rem;
+    }
+    .reflection-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.08), rgba(249, 115, 22, 0.08));
+      border-left: 4px solid var(--magenta);
+    }
+    .reflection-box .label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      margin-bottom: 4px;
+    }
+    .reflection-box .question {
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .reflection-box .quote {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      color: var(--violet);
+      font-size: 1.05rem;
+    }
+
+    /* Breathing Timer Widget */
+    .breath-widget {
+      text-align: center;
+      padding: 14px 8px 6px;
+    }
+    .breath-ring-outer {
+      width: 170px;
+      height: 170px;
+      margin: 14px auto 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.14), rgba(109, 40, 217, 0.08));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .breath-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--grad-teal);
+      box-shadow: 0 14px 36px rgba(13, 148, 136, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), background 1.2s ease;
+    }
+    .breath-circle.inhale {
+      transform: scale(1.38);
+      background: var(--grad-primary);
+      transition-duration: 4s;
+    }
+    .breath-circle.exhale {
+      transform: scale(0.96);
+      background: var(--grad-teal);
+      transition-duration: 6s;
+    }
+    .breath-phase {
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+    }
+    .breath-count {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .timer-display {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--violet);
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 22px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--grad-primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-teal {
+      background: var(--grad-teal);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(13, 148, 136, 0.45);
+    }
+    .btn-teal:hover { transform: translateY(-2px); }
+    .btn-soft {
+      background: rgba(109, 40, 217, 0.1);
+      color: var(--violet);
+    }
+    .btn-soft:hover {
+      background: rgba(109, 40, 217, 0.18);
+    }
+    .btn-block {
+      width: 100%;
+      padding: 15px 22px;
+      font-size: 1rem;
+    }
+
+    /* Journal Inputs */
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #2e1065;
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+    .field-label:first-of-type { margin-top: 0; }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background: #fdfcff;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      resize: vertical;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--violet);
+      box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.12);
+    }
+    .save-hint {
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    /* Small Action Card */
+    .action-banner {
+      background: linear-gradient(135deg, #fff7ed 0%, #fdf2f8 100%);
+      border: 1.5px solid rgba(249, 115, 22, 0.28);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      color: #431407;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* 30-Day Grid */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .day-tile {
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .day-tile:hover {
+      border-color: var(--magenta);
+      transform: translateY(-2px);
+    }
+    .day-tile.current {
+      background: var(--grad-primary);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--shadow-btn);
+    }
+    .day-tile.completed:not(.current) {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .day-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .day-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .day-check {
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      font-size: 0.85rem;
+    }
+
+    /* Journal Archive */
+    .entry-item {
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--violet);
+      font-size: 0.92rem;
+    }
+    .entry-body {
+      font-size: 0.92rem;
+      color: #362d4d;
+      white-space: pre-wrap;
+    }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.28s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 540px;
+      background: rgba(30, 22, 53, 0.92);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-pill);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      box-shadow: 0 18px 42px rgba(30, 22, 53, 0.35);
+      z-index: 50;
+    }
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius-pill);
+      padding: 8px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+    .nav-btn .icon { font-size: 1.15rem; }
+    .nav-btn.active {
+      background: var(--grad-primary);
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #1e1635;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .mood-grid { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+      .mood-btn { padding: 10px 2px; font-size: 0.7rem; }
+      .card { padding: 18px 16px; }
+      .hero { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="toast" id="toast">Guardado</div>
+
+  <div class="app-shell">
+    <header class="hero">
+      <div class="badge-top">✨ Programa guiado · 30 días</div>
+      <h1>30 Días de Calma Interior</h1>
+      <div class="stats-row">
+        <span class="stat-pill" id="heroDayPill">Día 2: Respirar</span>
+        <span class="stat-pill" id="heroStreakPill">🔥 Racha: 1</span>
+        <span class="stat-pill" id="heroStatusPill">⏳ Pendiente</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progreso del recorrido</span>
+          <span id="progressText">1 / 30 días (3%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW: HOY -->
+    <main id="view-hoy" class="view active">
+      <section class="card">
+        <h2><span class="section-icon">💛</span> ¿Cómo llegas hoy?</h2>
+        <div class="mood-grid" id="moodGrid">
+          <button class="mood-btn" data-mood="Muy mal"><span class="emoji">😞</span><span>Muy mal</span></button>
+          <button class="mood-btn" data-mood="Mal"><span class="emoji">😕</span><span>Mal</span></button>
+          <button class="mood-btn" data-mood="Regular"><span class="emoji">😐</span><span>Regular</span></button>
+          <button class="mood-btn" data-mood="Bien"><span class="emoji">🙂</span><span>Bien</span></button>
+          <button class="mood-btn" data-mood="Muy bien"><span class="emoji">😄</span><span>Muy bien</span></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 id="lessonTitle"><span class="section-icon">🌿</span> Respirar</h2>
+        <div class="lesson-text" id="lessonBody"></div>
+        <div class="reflection-box">
+          <div class="label">Para reflexionar hoy</div>
+          <div class="question" id="lessonQuestion"></div>
+          <div class="quote" id="lessonQuote"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="section-icon">🌬️</span> Ejercicio 4-6 (2 minutos)</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">Inhala contando 4 y exhala contando 6, durante dos minutos. Sin forzar.</p>
+        <div class="breath-widget">
+          <div class="breath-ring-outer">
+            <div class="breath-circle" id="breathCircle">
+              <span class="breath-phase" id="breathPhase">Listo</span>
+              <span class="breath-count" id="breathCount">4 / 6</span>
+            </div>
+          </div>
+          <div class="timer-display">Tiempo restante: <span id="timerText">02:00</span></div>
+          <div class="btn-group">
+            <button class="btn btn-teal" id="startTimerBtn">▶ Iniciar temporizador de 2 min</button>
+            <button class="btn btn-soft" id="stopTimerBtn">■ Detener</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="section-icon">✍️</span> Tu diario</h2>
+        <label class="field-label" for="noteObs" id="labelQ1">¿Cómo estaba tu respiración antes y después?</label>
+        <textarea id="noteObs" placeholder="Escribe aquí tu observación..."></textarea>
+
+        <label class="field-label" for="noteMoment" id="labelQ2">¿En qué momento del día te serviría repetirlo?</label>
+        <textarea id="noteMoment" placeholder="Por ejemplo, antes de dormir o tras una reunión..."></textarea>
+        <div class="save-hint" id="saveHint"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="section-icon">✨</span> Pequeña acción</h2>
+        <div class="action-banner" id="lessonAction">Haz tres respiraciones lentas antes de mirar el teléfono.</div>
+        <button class="btn btn-primary btn-block" id="completeDayBtn">✓ Completar día</button>
+        <div class="btn-group" style="margin-top: 12px;">
+          <button class="btn btn-soft" id="exportQuickBtn">⬇ Exportar notas (.json)</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW: CAMINO -->
+    <section id="view-camino" class="view">
+      <div class="card">
+        <h2><span class="section-icon">🗺️</span> Tu camino de 30 días</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Tocá cualquier día para abrir su lectura, práctica y diario.</p>
+        <div class="days-grid" id="daysGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: DIARIO -->
+    <section id="view-diario" class="view">
+      <div class="card">
+        <h2><span class="section-icon">📖</span> Tu historial de notas</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;">Aquí quedan guardadas todas tus reflexiones en este dispositivo.</p>
+        <div id="journalList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: PAUSA -->
+    <section id="view-pausa" class="view">
+      <div class="card">
+        <h2><span class="section-icon">🧘</span> Pausa rápida (1 minuto)</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px;">Cuando necesites bajar el ritmo al instante, seguí esta técnica de anclaje 5-4-3-2-1:</p>
+        <div class="entry-item"><strong>5</strong> cosas que ves a tu alrededor.</div>
+        <div class="entry-item"><strong>4</strong> cosas que podés tocar o sentir (tu ropa, la silla, los pies en el suelo).</div>
+        <div class="entry-item"><strong>3</strong> sonidos distintos que escuchás ahora mismo.</div>
+        <div class="entry-item"><strong>2</strong> aromas que percibís.</div>
+        <div class="entry-item"><strong>1</strong> respiración lenta y profunda, soltando los hombros.</div>
+        <button class="btn btn-teal btn-block" onclick="switchView('hoy'); setTimeout(() => startTimer(), 250);">🌬️ Ir a respirar 2 minutos</button>
+      </div>
+    </section>
+
+    <!-- VIEW: MÁS -->
+    <section id="view-mas" class="view">
+      <div class="card">
+        <h2><span class="section-icon">⚙️</span> Opciones y respaldo</h2>
+        <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 16px;">Tu progreso se guarda automáticamente en este navegador. Podés descargar una copia de seguridad cuando quieras.</p>
+        <div class="btn-group" style="justify-content: flex-start; margin-bottom: 14px;">
+          <button class="btn btn-primary" id="exportFullBtn">⬇ Exportar respaldo (.json)</button>
+          <label class="btn btn-soft" style="cursor: pointer;">
+            ⬆ Importar respaldo
+            <input type="file" id="importInput" accept=".json" style="display: none;" />
+          </label>
+        </div>
+        <hr style="border: none; border-top: 1px solid var(--border-soft); margin: 18px 0;" />
+        <button class="btn btn-soft" id="resetBtn" style="color: #be123c;">↺ Reiniciar progreso</button>
+      </div>
+      <div class="card">
+        <h2><span class="section-icon">💜</span> Acerca de este programa</h2>
+        <p style="font-size: 0.93rem; color: var(--text-muted);"><strong>30 Días de Calma Interior</strong> es una guía práctica y amable para crear espacios de pausa en tu día a día. No requiere conexión a internet y funciona tanto en computadora como en celular.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="hoy"><span class="icon">✨</span><span>Hoy</span></button>
+    <button class="nav-btn" data-view="camino"><span class="icon">🗺️</span><span>Camino</span></button>
+    <button class="nav-btn" data-view="diario"><span class="icon">📖</span><span>Diario</span></button>
+    <button class="nav-btn" data-view="pausa"><span class="icon">🧘</span><span>Pausa</span></button>
+    <button class="nav-btn" data-view="mas"><span class="icon">⚙️</span><span>Más</span></button>
+  </nav>
+
+  <script>
+    const DAYS_DATA = [
+      {
+        day: 1, title: "Llegar", icon: "🌅",
+        body: [
+          "Hoy simplemente empezamos. No hace falta que estés en calma perfecta ni que tengas todo resuelto para darte cinco minutos.",
+          "Darte permiso para detenerte un instante ya es un acto de cuidado. Observá cómo está tu cuerpo y tu mente sin intentar cambiar nada todavía."
+        ],
+        question: "¿Qué te motivó a regalarte estos 30 días?",
+        quote: "“Estoy aquí, y es suficiente.”",
+        action: "Tomá un vaso de agua despacio, sin mirar pantallas."
+      },
+      {
+        day: 2, title: "Respirar", icon: "🌿",
+        body: [
+          "La respiración siempre está disponible. Alargar un poco la salida del aire suele ayudar a bajar el ritmo. Cuando vamos con prisa, es común respirar de forma corta y en la parte alta del pecho, casi sin darnos cuenta.",
+          "No es un error ni algo que debas vigilar todo el día. Es simplemente una señal que puedes aprender a leer. Practicar en un momento tranquilo te ayuda a recordar el recurso cuando lo necesites: antes de responder un mensaje difícil, en una fila o al acostarte.",
+          "No busques llenar los pulmones al máximo; el aire puede entrar de forma suave y salir despacio, como si no tuvieras apuro. Si contar te incomoda o sientes mareo, vuelve a respirar como siempre. La idea es que te resulte amable, no que cumplas una marca.",
+          "Unos pocos ciclos tranquilos pueden ser suficientes para abrir un espacio entre lo que pasa y lo que haces después."
+        ],
+        question: "¿Qué cambia si voy más lento?",
+        quote: "“Puedo hacer una pausa.”",
+        action: "Haz tres respiraciones lentas antes de mirar el teléfono."
+      },
+      { day: 3, title: "Soltar hombros", icon: "🫶", body: ["Muchas tensiones del día se acumulan en la mandíbula y los hombros sin que lo notemos.", "Cada vez que hagas una pausa, dejá caer los hombros lejos de las orejas y aflojá suavemente la lengua dentro de la boca."], question: "¿Dónde noto más tensión hoy?", quote: "“Puedo aflojar un poco.”", action: "Relajá la mandíbula y los hombros tres veces hoy." },
+      { day: 4, title: "Pausar pantallas", icon: "📵", body: ["Las notificaciones nos mantienen en alerta constante. Crear pequeños islotes sin pantalla le devuelve espacio a tu atención.", "Elegí hoy diez minutos reales para mirar por la ventana, estirarte o tomar algo caliente sin celular."], question: "¿Qué me roba más atención innecesaria?", quote: "“Mi atención me pertenece.”", action: "Silenciá las notificaciones por 30 minutos." },
+      { day: 5, title: "Nombrar lo que siento", icon: "🎨", body: ["Ponerle nombre a una emoción —cansancio, prisa, alivio, inquietud— ayuda a que pierda intensidad.", "No se trata de juzgar si está bien o mal sentirla, sino de reconocerla con honestidad."], question: "¿Qué emoción domina hoy?", quote: "“Lo que nombro, lo comprendo mejor.”", action: "Escribí una sola palabra que resuma tu día." },
+      { day: 6, title: "Escuchar el cuerpo", icon: "🤍", body: ["El cuerpo avisa antes que la mente: sed, sueño, rigidez o hambre. Escucharlo a tiempo evita el agotamiento.", "Hoy preguntate qué necesidad básica postergaste en la semana."], question: "¿Qué me está pidiendo mi cuerpo hoy?", quote: "“Mi cuerpo es mi aliado.”", action: "Estirate durante 2 minutos al levantarte o antes de dormir." },
+      { day: 7, title: "Gratitud sencilla", icon: "☀️", body: ["La gratitud no es ignorar lo difícil; es entrenar la mirada para notar también lo que sí funciona.", "Pueden ser cosas mínimas: el olor del café, un mensaje amable o haber descansado un poco."], question: "¿Qué tres cosas pequeñas agradezco hoy?", quote: "“Hay luz en lo cotidiano.”", action: "Agradecé a alguien por algo sencillo hoy." },
+      { day: 8, title: "Un paso a la vez", icon: "🧭", body: ["Cuando todo parece urgente, la mente se satura. Elegir una sola tarea concreta devuelve sensación de control.", "Preguntate: ¿qué es lo más importante ahora mismo?"], question: "¿Qué puedo dejar para mañana sin culpa?", quote: "“No tengo que hacerlo todo hoy.”", action: "Elegí tu prioridad número uno del día." },
+      { day: 9, title: "Amabilidad interna", icon: "🌸", body: ["A veces nos hablamos con una exigencia que jamás usaríamos con una amistad. Hoy probá suavizar el tono interno.", "Equivocarse o ir lento también es parte de aprender y cuidarse."], question: "¿Qué me diría si fuera mi mejor amiga?", quote: "“Me trato con respeto y paciencia.”", action: "Reemplazá una autocrítica por una frase amable." },
+      { day: 10, title: "Silencio amable", icon: "🕊️", body: ["Vivimos rodeados de ruido: audios, noticias, pendientes. Un par de minutos de silencio total descansan el sistema nervioso."], question: "¿Cómo se siente el silencio para mí hoy?", quote: "“En el silencio encuentro espacio.”", action: "Pasá 3 minutos sin música ni pantallas." },
+      { day: 11, title: "Límites claros", icon: "🛡️", body: ["Decir que no a tiempo protege tu energía y mejora tus vínculos. Un límite amable no es egoísmo, es claridad."], question: "¿Dónde necesito decir 'no' o 'luego'?", quote: "“Cuidar mi energía es válido.”", action: "Respondé sin apuro un pedido que no sea urgente." },
+      { day: 12, title: "Caminar presente", icon: "🚶", body: ["Caminar prestando atención al contacto de los pies con el suelo convierte un traslado común en una práctica de calma."], question: "¿Qué noté hoy que normalmente paso por alto?", quote: "“Estoy exactamente donde piso.”", action: "Caminá 5 minutos sin auriculares." },
+      { day: 13, title: "Soltar el control", icon: "🍃", body: ["No podemos controlar cada resultado ni cada reacción ajena. Diferenciar lo que depende de nosotros alivia muchísimo."], question: "¿Qué estoy intentando controlar hoy?", quote: "“Suelto lo que no está en mis manos.”", action: "Soltá conscientemente una preocupación por hoy." },
+      { day: 14, title: "Mitad del camino", icon: "🏅", body: ["Ya llegaste a dos semanas de pequeños gestos. Celebrá la constancia sin importar si te salteaste algún día."], question: "¿Qué cambio sutil notás desde el día 1?", quote: "“Cada pausa cuenta.”", action: "Repetí el ejercicio que más te gustó hasta ahora." },
+      { day: 15, title: "Descanso real", icon: "🌙", body: ["Descansar no es solo dormir; también es hacer algo sin utilidad ni productividad, solo porque te hace bien."], question: "¿Qué actividad me recarga de verdad?", quote: "“Merezco descansar.”", action: "Regalate 15 minutos de ocio sin culpa." },
+      { day: 16, title: "Ordenar un rincón", icon: "🪴", body: ["El entorno visual influye en la mente. Despejar un solo espacio pequeño —la mesa, la cartera— genera alivio inmediato."], question: "¿Qué rincón me daría paz ver ordenado?", quote: "“Claridad afuera, calma adentro.”", action: "Ordená una sola superficie durante 5 minutos." },
+      { day: 17, title: "Ritmo propio", icon: "🎶", body: ["Compararte con el ritmo de otros solo genera apuro. Cada proceso tiene su tiempo y sus estaciones."], question: "¿En qué área me estoy apurando de más?", quote: "“Respeto mi propio ritmo.”", action: "Hacé una tarea cotidiana un 20% más lento." },
+      { day: 18, title: "Mirar el cielo", icon: "☁️", body: ["Levantar la vista al cielo unos segundos amplía la perspectiva física y mental, sacándonos del foco cerrado de las pantallas."], question: "¿Qué cambia al ampliar mi mirada?", quote: "“Hay un mundo grande allá afuera.”", action: "Mirá el cielo durante un minuto hoy." },
+      { day: 19, title: "Comer sin prisa", icon: "🍵", body: ["Saborear los primeros tres bocados sin distracciones le avisa al cuerpo que es momento de nutrirse y bajar revoluciones."], question: "¿A qué ritmo suelo comer?", quote: "“Disfruto este momento.”", action: "Comé o tomá una bebida sin mirar el celular." },
+      { day: 20, title: "Dejar pasar pensamientos", icon: "🌊", body: ["Los pensamientos van y vienen como olas o nubes. No tenés que creerle a todos ni resolverlos todos en el instante."], question: "¿Qué pensamiento repetitivo puedo dejar pasar?", quote: "“No soy mis pensamientos.”", action: "Observá una preocupación como si fuera una nube." },
+      { day: 21, title: "Pequeño placer", icon: "🍓", body: ["Incluir micro-momentos de disfrute —un aroma, una canción, un abrazo— equilibra los días exigentes."], question: "¿Qué pequeño placer me alegró la semana?", quote: "“El bienestar también vive en lo pequeño.”", action: "Elegí una canción que te dé calma y escuchala entera." },
+      { day: 22, title: "Pausa antes de responder", icon: "⏳", body: ["Entre lo que ocurre y tu respuesta siempre hay un espacio. Una respiración antes de hablar o escribir evita malentendidos."], question: "¿En qué conversación me ayudaría esperar un segundo?", quote: "“Respondo, no reacciono.”", action: "Contá hasta 3 antes de responder un mensaje tenso." },
+      { day: 23, title: "Soltar la culpa", icon: "💧", body: ["La culpa excesiva consume energía sin reparar nada. Reconocer, aprender y seguir adelante es mucho más sano."], question: "¿Qué error pasado puedo perdonarme hoy?", quote: "“Aprendo y avanzo.”", action: "Escribí algo que te perdonás hoy." },
+      { day: 24, title: "Conexión humana", icon: "🤝", body: ["A veces la calma llega compartiendo un café, una risa o un mensaje honesto con alguien de confianza."], question: "¿Con quién me hace bien conversar?", quote: "“No tengo que poder con todo sola.”", action: "Mandá un mensaje afectuoso a alguien querido." },
+      { day: 25, title: "Preparar la noche", icon: "🕯️", body: ["El descanso empieza una hora antes de dormir. Bajar luces y soltar temas pesados mejora la calidad del sueño."], question: "¿Qué me ayuda a desconectar por la noche?", quote: "“Cierro el día en paz.”", action: "Bajá la luz de la habitación 30 minutos antes de dormir." },
+      { day: 26, title: "Flexibilidad", icon: "🌾", body: ["Cuando los planes cambian, la rigidez duele. Adaptarse como una caña al viento ahorra mucha frustración."], question: "¿Qué imprevisto manejé bien hace poco?", quote: "“Puedo adaptarme.”", action: "Aceptá un cambio pequeño de planes con calma." },
+      { day: 27, title: "Valorar tu esfuerzo", icon: "💎", body: ["Reconocé todo lo que sí sostenés cada día. A veces olvidamos valorar nuestra propia constancia."], question: "¿Qué esfuerzo propio merezco reconocer hoy?", quote: "“Valoro mi camino.”", action: "Escribí tres logros pequeños de este mes." },
+      { day: 28, title: "Elegir tu entorno", icon: "🌺", body: ["Las cuentas que seguís, los contenidos que consumís y las conversaciones que nutrís moldean tu paz mental."], question: "¿Qué contenido me recarga y cuál me agota?", quote: "“Cuido lo que dejo entrar en mi mente.”", action: "Silenciá o dejá de seguir una fuente de estrés." },
+      { day: 29, title: "Tu ritual de calma", icon: "✨", body: ["Elegí dos o tres herramientas de este recorrido para convertirlas en tu pequeño ritual fijo de cada día."], question: "¿Qué hábitos quiero conservar después del día 30?", quote: "“La calma es un hábito que cultivo.”", action: "Definí tu pausa diaria de 2 minutos." },
+      { day: 30, title: "Integrar y celebrar", icon: "🎉", body: ["Llegaste al día 30. No se trata de no sentir estrés nunca más, sino de saber volver a vos cada vez que lo necesites.", "Celebrá tu compromiso y guardá esta guía para volver a empezar cuando quieras."], question: "¿Qué mensaje te dejás para el próximo mes?", quote: "“Siempre puedo volver a la calma.”", action: "Exportá tus notas y celebrá tu recorrido." }
+    ];
+
+    const STORAGE_KEY = "calma_interior_v3_state";
+    const defaultState = {
+      currentDay: 2,
+      completed: [1],
+      moods: {},
+      notes: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          currentDay: parsed.currentDay || 2,
+          completed: Array.isArray(parsed.completed) ? parsed.completed : [1],
+          moods: parsed.moods || {},
+          notes: parsed.notes || {}
+        };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let timerInterval = null;
+    let remainingSeconds = 120;
+    let breathTimeout = null;
+    let isRunning = false;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function calcStreak() {
+      if (!state.completed.length) return 0;
+      const sorted = [...new Set(state.completed)].sort((a, b) => a - b);
+      let streak = 1;
+      for (let i = sorted.length - 1; i > 0; i--) {
+        if (sorted[i] - sorted[i - 1] === 1) streak++;
+        else break;
+      }
+      return streak;
+    }
+
+    function renderDay() {
+      const d = DAYS_DATA.find(x => x.day === state.currentDay) || DAYS_DATA[1];
+      const isDone = state.completed.includes(d.day);
+      const totalDone = new Set(state.completed).size;
+      const pct = Math.round((totalDone / 30) * 100);
+
+      document.getElementById("heroDayPill").textContent = `Día ${d.day}: ${d.title}`;
+      document.getElementById("heroStreakPill").textContent = `🔥 Racha: ${calcStreak()}`;
+      document.getElementById("heroStatusPill").textContent = isDone ? "✅ Completado" : "⏳ Pendiente";
+      document.getElementById("progressText").textContent = `${totalDone} / 30 días (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      document.getElementById("lessonTitle").innerHTML = `<span class="section-icon">${d.icon}</span> ${d.title}`;
+      document.getElementById("lessonBody").innerHTML = d.body.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("lessonQuestion").textContent = d.question;
+      document.getElementById("lessonQuote").textContent = d.quote;
+      document.getElementById("lessonAction").textContent = d.action;
+
+      const btnComplete = document.getElementById("completeDayBtn");
+      btnComplete.textContent = isDone ? "✓ Día completado (¡bien hecho!)" : "✓ Completar día";
+      btnComplete.className = isDone ? "btn btn-teal btn-block" : "btn btn-primary btn-block";
+
+      // Mood
+      const savedMood = state.moods[d.day];
+      document.querySelectorAll(".mood-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mood === savedMood);
+      });
+
+      // Notes
+      const dayNotes = state.notes[d.day] || { obs: "", moment: "" };
+      document.getElementById("noteObs").value = dayNotes.obs || "";
+      document.getElementById("noteMoment").value = dayNotes.moment || "";
+      document.getElementById("saveHint").textContent = "";
+
+      renderDaysGrid();
+    }
+
+    function renderDaysGrid() {
+      const grid = document.getElementById("daysGrid");
+      grid.innerHTML = DAYS_DATA.map(d => {
+        const isCurrent = d.day === state.currentDay;
+        const isDone = state.completed.includes(d.day);
+        return `
+          <button class="day-tile ${isCurrent ? 'current' : ''} ${isDone ? 'completed' : ''}" onclick="openDay(${d.day})">
+            <div class="day-num">Día ${d.day}</div>
+            <div class="day-title">${d.title}</div>
+            ${isDone ? '<span class="day-check">✅</span>' : ''}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openDay(num) {
+      state.currentDay = num;
+      saveState();
+      renderDay();
+      switchView("hoy");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderJournal() {
+      const list = document.getElementById("journalList");
+      const keys = Object.keys(state.notes).map(Number).sort((a, b) => b - a);
+      const nonEmpty = keys.filter(k => {
+        const n = state.notes[k];
+        return (n.obs && n.obs.trim()) || (n.moment && n.moment.trim());
+      });
+      if (!nonEmpty.length) {
+        list.innerHTML = `<p style="color: var(--text-muted); font-size: 0.92rem;">Aún no hay notas guardadas. Escribí tu primera reflexión en la pestaña <strong>Hoy</strong>.</p>`;
+        return;
+      }
+      list.innerHTML = nonEmpty.map(k => {
+        const d = DAYS_DATA.find(x => x.day === k);
+        const n = state.notes[k];
+        const mood = state.moods[k] ? ` · Ánimo: ${state.moods[k]}` : "";
+        return `
+          <div class="entry-item">
+            <div class="entry-header">
+              <span>Día ${k}: ${d ? d.title : ""}${mood}</span>
+              <button class="btn btn-soft" style="padding: 4px 10px; font-size: 0.76rem;" onclick="openDay(${k})">Abrir</button>
+            </div>
+            ${n.obs ? `<div class="entry-body"><strong>Observación:</strong> ${escapeHtml(n.obs)}</div>` : ""}
+            ${n.moment ? `<div class="entry-body" style="margin-top:6px;"><strong>Momento útil:</strong> ${escapeHtml(n.moment)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
+      if (viewName === "diario") renderJournal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Navigation
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // Mood buttons
+    document.getElementById("moodGrid").addEventListener("click", e => {
+      const btn = e.target.closest(".mood-btn");
+      if (!btn) return;
+      state.moods[state.currentDay] = btn.dataset.mood;
+      saveState();
+      renderDay();
+      showToast(`Ánimo registrado: ${btn.dataset.mood}`);
+    });
+
+    // Auto-save notes
+    function handleNoteInput() {
+      const obs = document.getElementById("noteObs").value;
+      const moment = document.getElementById("noteMoment").value;
+      state.notes[state.currentDay] = { obs, moment };
+      saveState();
+      document.getElementById("saveHint").textContent = "✓ Guardado automáticamente en este dispositivo";
+    }
+    document.getElementById("noteObs").addEventListener("input", handleNoteInput);
+    document.getElementById("noteMoment").addEventListener("input", handleNoteInput);
+
+    // Complete day
+    document.getElementById("completeDayBtn").addEventListener("click", () => {
+      if (!state.completed.includes(state.currentDay)) {
+        state.completed.push(state.currentDay);
+        saveState();
+        showToast("🎉 ¡Día completado! Excelente trabajo.");
+      } else {
+        showToast("Este día ya está completado.");
+      }
+      renderDay();
+    });
+
+    // Export / Import
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "calma-interior-notas.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Notas exportadas (.json)");
+    }
+    document.getElementById("exportQuickBtn").addEventListener("click", exportJson);
+    document.getElementById("exportFullBtn").addEventListener("click", exportJson);
+
+    document.getElementById("importInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data && typeof data === "object") {
+            state = {
+              currentDay: data.currentDay || 2,
+              completed: Array.isArray(data.completed) ? data.completed : [],
+              moods: data.moods || {},
+              notes: data.notes || {}
+            };
+            saveState();
+            renderDay();
+            showToast("Respaldo importado correctamente");
+          }
+        } catch (err) {
+          showToast("El archivo no es válido");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("¿Seguro que querés reiniciar todo el progreso y las notas?")) {
+        state = { currentDay: 1, completed: [], moods: {}, notes: {} };
+        saveState();
+        renderDay();
+        showToast("Progreso reiniciado");
+      }
+    });
+
+    // Breathing timer 4-6 (2 minutes)
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function runBreathCycle() {
+      if (!isRunning) return;
+      const circle = document.getElementById("breathCircle");
+      const phase = document.getElementById("breathPhase");
+      const count = document.getElementById("breathCount");
+
+      // Inhale 4s
+      circle.classList.remove("exhale");
+      circle.classList.add("inhale");
+      phase.textContent = "Inhala";
+      count.textContent = "4 s";
+
+      breathTimeout = setTimeout(() => {
+        if (!isRunning) return;
+        // Exhale 6s
+        circle.classList.remove("inhale");
+        circle.classList.add("exhale");
+        phase.textContent = "Exhala";
+        count.textContent = "6 s";
+        breathTimeout = setTimeout(() => {
+          if (isRunning) runBreathCycle();
+        }, 6000);
+      }, 4000);
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+      isRunning = true;
+      remainingSeconds = 120;
+      document.getElementById("timerText").textContent = formatTime(remainingSeconds);
+      runBreathCycle();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        document.getElementById("timerText").textContent = formatTime(Math.max(0, remainingSeconds));
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          showToast("🌿 ¡Completaste los 2 minutos de calma!");
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      clearTimeout(breathTimeout);
+      const circle = document.getElementById("breathCircle");
+      circle.classList.remove("inhale", "exhale");
+      document.getElementById("breathPhase").textContent = "Listo";
+      document.getElementById("breathCount").textContent = "4 / 6";
+      remainingSeconds = 120;
+      document.getElementById("timerText").textContent = "02:00";
+    }
+
+    document.getElementById("startTimerBtn").addEventListener("click", startTimer);
+    document.getElementById("stopTimerBtn").addEventListener("click", stopTimer);
+
+    // Init
+    renderDay();
+  </script>
+</body>
+</html>
